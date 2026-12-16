@@ -293,7 +293,7 @@ export class AbstractCrudObject extends AbstractObject {
             /* eslint new-cap: "off" */
             targetClassConstructor === null
               ? this.setData(data)
-              : new targetClassConstructor(data.id, data),
+              : new targetClassConstructor(data.id, data, undefined, api),
           );
         })
         .catch(reject);
