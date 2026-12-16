@@ -49,31 +49,42 @@ export default class Http {
       const request = new window.XMLHttpRequest();
       request.open(method, url);
       request.onload = function() {
-        try {
-          const response = JSON.parse(request.response);
-
-          if (request.status.toString() === HTTP_STATUS.OK) {
-            resolve(response);
-          } else {
-            reject(
-              new Error({
-                body: response,
-                status: request.status,
-              }),
-            );
+        const headers = {};
+        request.getAllResponseHeaders().trim().split(/\r?\n/).forEach(line => {
+          const separator = line.indexOf(':');
+          if (separator > 0) {
+            headers[line.slice(0, separator).toLowerCase()] = line.slice(separator + 1).trim();
           }
-        } catch (e) {
-          reject(
-            new Error({
-              body: request.responseText,
-              status: request.status,
-            }),
-          );
+        });
+        let body;
+        try {
+          body = request.responseText ? JSON.parse(request.responseText) : null;
+        } catch (error) {
+          error.response = {data: request.responseText, status: request.status, headers};
+          reject(error);
+          return;
+        }
+        // Match the Axios response shape consumed by FacebookAdsApi.call.
+        const response = {data: body, status: request.status, headers};
+        if (request.status >= 200 && request.status < 300) {
+          resolve(response);
+        } else {
+          const error = new Error('HTTP request failed');
+          error.response = response;
+          reject(error);
         }
       };
+      const rejectTransport = () => {
+        const error = new Error('XMLHttpRequest failed or was interrupted');
+        error.request = request;
+        reject(error);
+      };
+      request.onerror = rejectTransport;
+      request.onabort = rejectTransport;
+      request.ontimeout = rejectTransport;
       request.setRequestHeader('Content-Type', 'application/json');
       request.setRequestHeader('Accept', 'application/json');
-      request.send(JSON.stringify(data));
+      request.send(method === 'GET' || method === 'HEAD' ? null : JSON.stringify(data));
     });
   }
 

@@ -75,9 +75,16 @@ function constructErrorResponse(response: Object) {
     if (response.response) {
       // The request was made and the server responded with a status code
       // that falls out of the range of 2xx
-      body = response.response.data.error ? response.response.data.error : response.response.data;
-      body = typeof body === 'string' ? JSON.parse(body) : body;
-      message = body.message;
+      const responseData = response.response.data;
+      body = responseData && responseData.error ? responseData.error : responseData;
+      if (typeof body === 'string') {
+        try {
+          body = JSON.parse(body);
+        } catch (error) {
+          // Keep non-JSON responses available for diagnostics.
+        }
+      }
+      message = body && body.message ? body.message : response.message;
       status = response.response.status;
       headers = response.response.headers;
     } else if (response.request) {
