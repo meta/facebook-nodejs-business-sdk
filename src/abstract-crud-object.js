@@ -273,7 +273,7 @@ export class AbstractCrudObject extends AbstractObject {
     basePath: ?string = null,
   ): Promise<*> {
     if (fields && fields.length > 0) {
-      params['fields'] = fields.join(',');
+      params = Object.assign({}, params, {fields: fields.join(',')});
     }
     const api = this.getApi();
     let path;
@@ -284,7 +284,7 @@ export class AbstractCrudObject extends AbstractObject {
     } else {
       path = [this.getNodePath(), Utils.removePreceedingSlash(endpoint)];
     }
-    params = Object.assign(params, this.exportData());
+    params = Object.assign({}, this.exportData(), params);
     return new Promise((resolve, reject) => {
       api
         .call('POST', path, params)
