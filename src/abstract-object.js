@@ -59,6 +59,7 @@ export default class AbstractObject {
   set(field: string, value: mixed): AbstractObject {
     if (this._fields.indexOf(field) < 0) {
       this._defineProperty(field);
+      this._fields.push(field);
     }
     this[field] = value;
     return this;
