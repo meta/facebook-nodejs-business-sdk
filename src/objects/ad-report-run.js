@@ -70,7 +70,6 @@ export default class AdReportRun extends AbstractCrudObject {
     parentId: ?string,
     api: ?FacebookAdsApi,
   ) {
-    super();
-    this.id = data.report_run_id;
+    super(data.report_run_id || id, data, parentId, api);
   }
 }
