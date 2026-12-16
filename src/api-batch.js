@@ -157,7 +157,11 @@ class FacebookAdsApiBatch {
     relative_url: string
   |} {
     const updatedParams = request.params;
-    updatedParams['fields'] = request.fields.join();
+    if (request.fields.length > 0) {
+      updatedParams['fields'] = request.fields.join(',');
+    } else if (Array.isArray(updatedParams.fields)) {
+      updatedParams['fields'] = updatedParams.fields.join(',');
+    }
 
     return this.add(
       request.method,
