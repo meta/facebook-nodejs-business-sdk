@@ -139,6 +139,62 @@ describe('ServerEvent.setRequestContext + Preference + auto-populate via normali
             expect.stringContaining('fb.1.1700000000000.987654321'));
     });
 
+    test('normalize() auto-populates fbp from a cookie that already has an appendix', function() {
+        const req = buildMockRequest({
+            cookies: {_fbp: 'fb.1.1700000000000.987654321.BA'},
+        });
+        const event = (new ServerEvent())
+            .setEventName('PageView')
+            .setEventTime(1700000012)
+            .setRequestContext(req);
+
+        expect(event.normalize().user_data.fbp).toBe('fb.1.1700000000000.987654321.BA');
+    });
+
+    test('normalize() keeps an _fbp cookie that has an 8-character appendix as-is', function() {
+        // A cookie ParamBuilder created and the site stored on an earlier
+        // request. Its 8-character appendix marks it newly created, but the
+        // browser has it, so it is sent unchanged.
+        const req = buildMockRequest({cookies: {_fbp: 'fb.1.1700000000000.987654321.AQECAQMA'}});
+        const event = (new ServerEvent())
+            .setEventName('PageView')
+            .setEventTime(1700000015)
+            .setRequestContext(req);
+
+        expect(event.normalize().user_data.fbp).toBe('fb.1.1700000000000.987654321.AQECAQMA');
+    });
+
+    // ParamBuilder creates an _fbp when the request has no valid one and
+    // returns it for the caller to store. The SDK never sets cookies, so that
+    // value would reach Meta without reaching the browser.
+
+    test('normalize() skips an fbp created for a request without an _fbp cookie', function() {
+        const req = buildMockRequest({
+            cookies: {_fbc: 'fb.1.1700000000000.AbCdEf12345'},
+        });
+        const event = (new ServerEvent())
+            .setEventName('PageView')
+            .setEventTime(1700000013)
+            .setRequestContext(req);
+
+        const payload = event.normalize();
+        expect(payload.user_data.fbp).toBeUndefined();
+        expect(payload.user_data.fbc).toEqual(
+            expect.stringContaining('fb.1.1700000000000.AbCdEf12345'));
+    });
+
+    test('normalize() skips an fbp created to replace an invalid _fbp cookie', function() {
+        for (const cookie of ['fb.1', 'fb.1.1700000000000', 'not-an-fbp']) {
+            const req = buildMockRequest({cookies: {_fbp: cookie}});
+            const event = (new ServerEvent())
+                .setEventName('PageView')
+                .setEventTime(1700000014)
+                .setRequestContext(req);
+
+            expect(event.normalize().user_data.fbp).toBeUndefined();
+        }
+    });
+
     test('normalize() auto-populates client_ip_address from x-forwarded-for', function() {
         // 203.0.113.42 is in TEST-NET-3, treated as a valid public IPv4 by
         // the ParamBuilder's IP filter.

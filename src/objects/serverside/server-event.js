@@ -13,7 +13,9 @@ import CustomData from './custom-data';
 import OriginalEventData from './original-event-data';
 import Preference from './preference';
 import UserData from './user-data';
-const {ParamBuilder} = require('capi-param-builder-nodejs');
+const {ParamBuilder, PlainDataObject} = require('capi-param-builder-nodejs');
+// Not re-exported by the package index; the package publishes src/ unchanged.
+const RequestContextAdaptor = require('capi-param-builder-nodejs/src/utils/RequestContextAdaptor');
 
 /**
  * ServerEvent
@@ -42,6 +44,7 @@ export default class ServerEvent {
 	_context: mixed;
 	_preference: ?Preference;
 	_param_builder: ?ParamBuilder;
+	_request_fbp_cookie: ?string;
 
 	/**
 	 * @param {String} event_name A Facebook pixel Standard Event or Custom Event name.
@@ -546,7 +549,12 @@ export default class ServerEvent {
 		this._context = context;
 		this._preference = preference != null ? preference : new Preference();
 		this._param_builder = new ParamBuilder();
-		this._param_builder.processRequestFromContext(context);
+		const request = context instanceof PlainDataObject
+			? context
+			: RequestContextAdaptor.extract(context);
+		const cookies = request != null ? request.cookies : null;
+		this._request_fbp_cookie = cookies != null ? cookies._fbp : null;
+		this._param_builder.processRequestFromContext(request);
 		return this;
 	}
 
@@ -555,6 +563,9 @@ export default class ServerEvent {
 	 * values, gated by Preference. No-op when setRequestContext was never
 	 * called. Idempotent: only fills fields that are currently empty, so the
 	 * caller's explicit values always take precedence regardless of call order.
+	 * fbp is filled only from the request's own _fbp cookie: for a request
+	 * without one, ParamBuilder creates a value for the caller to store as a
+	 * cookie, and this SDK never sets cookies.
 	 */
 	_applyParamBuilderDefaults(): void {
 		if (this._param_builder == null || this._preference == null) {
@@ -566,7 +577,8 @@ export default class ServerEvent {
 			user_data.setFbc(builder_fbc);
 		}
 		const builder_fbp = this._param_builder.getFbp();
-		if (this._preference.isFbpAllowed() && !user_data.fbp && builder_fbp) {
+		if (this._preference.isFbpAllowed() && !user_data.fbp && builder_fbp
+			&& this._isRequestFbpCookie(builder_fbp)) {
 			user_data.setFbp(builder_fbp);
 		}
 		const builder_ip = this._param_builder.getClientIpAddress();
@@ -584,6 +596,22 @@ export default class ServerEvent {
 		if (this._preference.isReferrerUrlAllowed() && !this.referrer_url && builder_referrer_url) {
 			this.setReferrerUrl(builder_referrer_url);
 		}
+	}
+
+	/**
+	 * Whether fbp is the request's _fbp cookie, as sent or with the
+	 * appendix ParamBuilder adds to it.
+	 */
+	_isRequestFbpCookie(fbp: string): boolean {
+		const cookie = this._request_fbp_cookie;
+		if (typeof cookie !== 'string' || cookie === '') {
+			return false;
+		}
+		if (fbp === cookie) {
+			return true;
+		}
+		const prefix = cookie + '.';
+		return fbp.startsWith(prefix) && !fbp.slice(prefix.length).includes('.');
 	}
 
 	/**
