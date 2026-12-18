@@ -9,14 +9,15 @@
  */
 
 import {AbstractCrudObject} from './../abstract-crud-object';
-import CreativeDiagnosticsPost from './creative-diagnostics-post';
+import Cursor from './../cursor';
+import ProductCatalogVehicleOffersGet from './product-catalog-vehicle-offers-get';
 
 /**
- * CreativeDiagnostics
+ * ProductCatalogVehicleOffers
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class CreativeDiagnostics extends AbstractCrudObject {
+export default class ProductCatalogVehicleOffers extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
       id: 'id',
@@ -24,13 +25,13 @@ export default class CreativeDiagnostics extends AbstractCrudObject {
   }
 
 
-  genpost (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<CreativeDiagnosticsPost> {
-    return this.createEdge(
-      '/creative_diagnostics',
+  genget (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
+    return this.getEdge(
+      ProductCatalogVehicleOffersGet,
       fields,
       params,
-      CreativeDiagnosticsPost,
-      pathOverride,
+      fetchFirstPage,
+      '/vehicle_offers'
     );
   }
 }

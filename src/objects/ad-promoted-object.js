@@ -28,6 +28,7 @@ export default class AdPromotedObject extends AbstractCrudObject {
       custom_event_type: 'custom_event_type',
       dataset_split_id: 'dataset_split_id',
       dataset_split_ids: 'dataset_split_ids',
+      dataset_split_specs: 'dataset_split_specs',
       event_id: 'event_id',
       full_funnel_objective: 'full_funnel_objective',
       fundraiser_campaign_id: 'fundraiser_campaign_id',

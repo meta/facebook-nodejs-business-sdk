@@ -122,6 +122,15 @@ export default class Business extends AbstractCrudObject {
       untiered: 'UNTIERED',
     });
   }
+  static get PermittedTasks (): Object {
+    return Object.freeze({
+      aa_analyze: 'AA_ANALYZE',
+      advertise: 'ADVERTISE',
+      analyze: 'ANALYZE',
+      draft: 'DRAFT',
+      manage: 'MANAGE',
+    });
+  }
   static get TwoFactorType (): Object {
     return Object.freeze({
       admin_required: 'admin_required',
@@ -154,37 +163,6 @@ export default class Business extends AbstractCrudObject {
       technology: 'TECHNOLOGY',
       telecom: 'TELECOM',
       travel: 'TRAVEL',
-    });
-  }
-  static get PermittedTasks (): Object {
-    return Object.freeze({
-      advertise: 'ADVERTISE',
-      analyze: 'ANALYZE',
-      create_content: 'CREATE_CONTENT',
-      global_structure_management: 'GLOBAL_STRUCTURE_MANAGEMENT',
-      manage: 'MANAGE',
-      manage_leads: 'MANAGE_LEADS',
-      messaging: 'MESSAGING',
-      moderate: 'MODERATE',
-      moderate_community: 'MODERATE_COMMUNITY',
-      pages_messaging: 'PAGES_MESSAGING',
-      pages_messaging_subscriptions: 'PAGES_MESSAGING_SUBSCRIPTIONS',
-      profile_plus_advertise: 'PROFILE_PLUS_ADVERTISE',
-      profile_plus_analyze: 'PROFILE_PLUS_ANALYZE',
-      profile_plus_create_content: 'PROFILE_PLUS_CREATE_CONTENT',
-      profile_plus_creative_management: 'PROFILE_PLUS_CREATIVE_MANAGEMENT',
-      profile_plus_creator_management: 'PROFILE_PLUS_CREATOR_MANAGEMENT',
-      profile_plus_facebook_access: 'PROFILE_PLUS_FACEBOOK_ACCESS',
-      profile_plus_full_control: 'PROFILE_PLUS_FULL_CONTROL',
-      profile_plus_global_structure_management: 'PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT',
-      profile_plus_manage: 'PROFILE_PLUS_MANAGE',
-      profile_plus_manage_leads: 'PROFILE_PLUS_MANAGE_LEADS',
-      profile_plus_messaging: 'PROFILE_PLUS_MESSAGING',
-      profile_plus_moderate: 'PROFILE_PLUS_MODERATE',
-      profile_plus_moderate_delegate_community: 'PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY',
-      profile_plus_revenue: 'PROFILE_PLUS_REVENUE',
-      read_page_mailboxes: 'READ_PAGE_MAILBOXES',
-      view_monetization_insights: 'VIEW_MONETIZATION_INSIGHTS',
     });
   }
   static get SurveyBusinessType (): Object {

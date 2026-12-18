@@ -9,17 +9,29 @@
  */
 
 import {AbstractCrudObject} from './../abstract-crud-object';
+import Cursor from './../cursor';
+import ProductCatalogFlightsGet from './product-catalog-flights-get';
 
 /**
- * AdCampaignDelete
+ * ProductCatalogFlights
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class AdCampaignDelete extends AbstractCrudObject {
+export default class ProductCatalogFlights extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
-      success: 'success',
+      id: 'id',
     });
   }
 
+
+  genget (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
+    return this.getEdge(
+      ProductCatalogFlightsGet,
+      fields,
+      params,
+      fetchFirstPage,
+      '/flights'
+    );
+  }
 }

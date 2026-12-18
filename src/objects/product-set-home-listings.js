@@ -10,14 +10,14 @@
 
 import {AbstractCrudObject} from './../abstract-crud-object';
 import Cursor from './../cursor';
-import CreativeGenerationsGet from './creative-generations-get';
+import ProductSetHomeListingsGet from './product-set-home-listings-get';
 
 /**
- * CreativeGenerations
+ * ProductSetHomeListings
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class CreativeGenerations extends AbstractCrudObject {
+export default class ProductSetHomeListings extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
       id: 'id',
@@ -27,11 +27,11 @@ export default class CreativeGenerations extends AbstractCrudObject {
 
   genget (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
     return this.getEdge(
-      CreativeGenerationsGet,
+      ProductSetHomeListingsGet,
       fields,
       params,
       fetchFirstPage,
-      '/creative_generations'
+      '/home_listings'
     );
   }
 }

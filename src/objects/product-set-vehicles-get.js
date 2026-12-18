@@ -11,19 +11,24 @@
 import {AbstractCrudObject} from './../abstract-crud-object';
 
 /**
- * ALMGuidance
+ * ProductSetVehiclesGet
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class ALMGuidance extends AbstractCrudObject {
+export default class ProductSetVehiclesGet extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
-      ad_account_id: 'ad_account_id',
-      guidances: 'guidances',
-      opportunity_score: 'opportunity_score',
-      parent_advertiser_id: 'parent_advertiser_id',
-      parent_advertiser_name: 'parent_advertiser_name',
+      data: 'data',
+      paging: 'paging',
+      summary: 'summary',
     });
   }
 
+  static get DisplayFormat (): Object {
+    return Object.freeze({
+      carousel_ad: 'CAROUSEL_AD',
+      shops_pdp: 'SHOPS_PDP',
+      single_ad: 'SINGLE_AD',
+    });
+  }
 }

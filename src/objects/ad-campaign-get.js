@@ -1,0 +1,127 @@
+ /*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * This source code is licensed under the license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * @flow
+ */
+
+import {AbstractCrudObject} from './../abstract-crud-object';
+
+/**
+ * AdCampaignGet
+ * @extends AbstractCrudObject
+ * @see {@link https://developers.facebook.com/docs/marketing-api/}
+ */
+export default class AdCampaignGet extends AbstractCrudObject {
+  static get Fields (): Object {
+    return Object.freeze({
+      account_id: 'account_id',
+      activities: 'activities',
+      ad_set_goal: 'ad_set_goal',
+      adlabels: 'adlabels',
+      adset_schedule: 'adset_schedule',
+      anchor_event_attribution_window_days: 'anchor_event_attribution_window_days',
+      asset_feed_id: 'asset_feed_id',
+      attribution_count_type: 'attribution_count_type',
+      attribution_spec: 'attribution_spec',
+      automatic_manual_state: 'automatic_manual_state',
+      bid_adjustments: 'bid_adjustments',
+      bid_amount: 'bid_amount',
+      bid_constraints: 'bid_constraints',
+      bid_info: 'bid_info',
+      bid_schedules: 'bid_schedules',
+      bid_strategy: 'bid_strategy',
+      billing_event: 'billing_event',
+      brand_safety_config: 'brand_safety_config',
+      budget_remaining: 'budget_remaining',
+      campaign: 'campaign',
+      campaign_actions: 'campaign_actions',
+      campaign_active_time: 'campaign_active_time',
+      campaign_attribution: 'campaign_attribution',
+      campaign_goal: 'campaign_goal',
+      campaign_id: 'campaign_id',
+      configured_status: 'configured_status',
+      contextual_bundling_spec: 'contextual_bundling_spec',
+      conversion_pixel_id: 'conversion_pixel_id',
+      created_time: 'created_time',
+      creative_sequence: 'creative_sequence',
+      creative_sequence_repetition_pattern: 'creative_sequence_repetition_pattern',
+      daily_budget: 'daily_budget',
+      daily_min_spend_target: 'daily_min_spend_target',
+      daily_spend_cap: 'daily_spend_cap',
+      delivery_estimate: 'delivery_estimate',
+      destination_type: 'destination_type',
+      dsa_beneficiary: 'dsa_beneficiary',
+      dsa_payor: 'dsa_payor',
+      effective_status: 'effective_status',
+      end_time: 'end_time',
+      existing_customer_budget_percentage: 'existing_customer_budget_percentage',
+      frequency_control_specs: 'frequency_control_specs',
+      has_active_aco_autoflow_ad: 'has_active_aco_autoflow_ad',
+      has_active_da_aco_ad: 'has_active_da_aco_ad',
+      has_bid_schedules_enabled: 'has_bid_schedules_enabled',
+      id: 'id',
+      instagram_user_id: 'instagram_user_id',
+      is_autobid: 'is_autobid',
+      is_average_price_pacing: 'is_average_price_pacing',
+      is_ba_skip_delayed_eligible: 'is_ba_skip_delayed_eligible',
+      is_budget_schedule_enabled: 'is_budget_schedule_enabled',
+      is_dc_follow_optimized: 'is_dc_follow_optimized',
+      is_dynamic_creative: 'is_dynamic_creative',
+      is_dynamic_creative_format_automation: 'is_dynamic_creative_format_automation',
+      is_dynamic_creative_optimization: 'is_dynamic_creative_optimization',
+      is_incremental_attribution_enabled: 'is_incremental_attribution_enabled',
+      is_organic_ad_joint_optimized: 'is_organic_ad_joint_optimized',
+      is_sequenced_conversion_creation: 'is_sequenced_conversion_creation',
+      issues_info: 'issues_info',
+      learning_stage_info: 'learning_stage_info',
+      lifetime_budget: 'lifetime_budget',
+      lifetime_imps: 'lifetime_imps',
+      lifetime_min_spend_target: 'lifetime_min_spend_target',
+      lifetime_spend_cap: 'lifetime_spend_cap',
+      lifetime_target_spend: 'lifetime_target_spend',
+      live_video_ad_campaign_config: 'live_video_ad_campaign_config',
+      max_budget_spend_percentage: 'max_budget_spend_percentage',
+      min_budget_spend_percentage: 'min_budget_spend_percentage',
+      minimum_budget_required: 'minimum_budget_required',
+      multi_event_conversion_attribution_window_seconds: 'multi_event_conversion_attribution_window_seconds',
+      multi_optimization_goal_weight: 'multi_optimization_goal_weight',
+      name: 'name',
+      neko_has_mixed_promoted_objects: 'neko_has_mixed_promoted_objects',
+      neko_promoted_object_id: 'neko_promoted_object_id',
+      neko_promoted_object_url: 'neko_promoted_object_url',
+      optimization_goal: 'optimization_goal',
+      optimization_path: 'optimization_path',
+      optimization_sub_event: 'optimization_sub_event',
+      pacing_type: 'pacing_type',
+      placement_soft_opt_out: 'placement_soft_opt_out',
+      product_delivery_preference: 'product_delivery_preference',
+      promoted_object: 'promoted_object',
+      recommendations: 'recommendations',
+      recurring_budget_semantics: 'recurring_budget_semantics',
+      regional_regulated_categories: 'regional_regulated_categories',
+      regional_regulation_identities: 'regional_regulation_identities',
+      review_feedback: 'review_feedback',
+      rf_prediction_id: 'rf_prediction_id',
+      source_adset_id: 'source_adset_id',
+      special_ad_categories: 'special_ad_categories',
+      start_time: 'start_time',
+      status: 'status',
+      targeting: 'targeting',
+      targeting_optimization_types: 'targeting_optimization_types',
+      targetingsentencelines: 'targetingsentencelines',
+      time_based_ad_rotation_id_blocks: 'time_based_ad_rotation_id_blocks',
+      time_based_ad_rotation_intervals: 'time_based_ad_rotation_intervals',
+      top_observations: 'top_observations',
+      updated_time: 'updated_time',
+      use_new_app_click: 'use_new_app_click',
+      use_upstream_event: 'use_upstream_event',
+      value_rule_set_id: 'value_rule_set_id',
+      value_rules_applied: 'value_rules_applied',
+    });
+  }
+
+}

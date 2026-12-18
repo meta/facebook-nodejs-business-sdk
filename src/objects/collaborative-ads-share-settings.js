@@ -18,6 +18,7 @@ import {AbstractCrudObject} from './../abstract-crud-object';
 export default class CollaborativeAdsShareSettings extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
+      additional_utm_params: 'additional_utm_params',
       agency_business: 'agency_business',
       id: 'id',
       product_catalog_proxy_id: 'product_catalog_proxy_id',

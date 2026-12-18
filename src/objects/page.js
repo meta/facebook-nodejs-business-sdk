@@ -25,9 +25,6 @@ import CanvasBodyElement from './canvas-body-element';
 import Canvas from './canvas';
 import ChatPlugin from './chat-plugin';
 import CommerceMerchantSettings from './commerce-merchant-settings';
-import CommerceOrder from './commerce-order';
-import CommercePayout from './commerce-payout';
-import CommerceOrderTransactionDetail from './commerce-order-transaction-detail';
 import UnifiedThread from './unified-thread';
 import VideoCopyrightMatch from './video-copyright-match';
 import CTXOptimizationEligibility from './ctx-optimization-eligibility';
@@ -506,8 +503,6 @@ export default class Page extends AbstractCrudObject {
   static get SubscribedFields (): Object {
     return Object.freeze({
       affiliation: 'affiliation',
-      agent_messages: 'agent_messages',
-      agent_questions: 'agent_questions',
       attire: 'attire',
       awards: 'awards',
       bio: 'bio',
@@ -865,36 +860,6 @@ export default class Page extends AbstractCrudObject {
     );
   }
 
-  getCommerceOrders (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      CommerceOrder,
-      fields,
-      params,
-      fetchFirstPage,
-      '/commerce_orders'
-    );
-  }
-
-  getCommercePayouts (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      CommercePayout,
-      fields,
-      params,
-      fetchFirstPage,
-      '/commerce_payouts'
-    );
-  }
-
-  getCommerceTransactions (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      CommerceOrderTransactionDetail,
-      fields,
-      params,
-      fetchFirstPage,
-      '/commerce_transactions'
-    );
-  }
-
   getConversations (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
     return this.getEdge(
       UnifiedThread,
@@ -1012,12 +977,12 @@ export default class Page extends AbstractCrudObject {
     );
   }
 
-  createExtendThreadControl (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<Page> {
+  createExtendThreadControl (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<AbstractObject> {
     return this.createEdge(
       '/extend_thread_control',
       fields,
       params,
-      Page,
+      null,
       pathOverride,
     );
   }

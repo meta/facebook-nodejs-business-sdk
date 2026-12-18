@@ -38,6 +38,8 @@ export default class InstagramInsightsResult extends AbstractCrudObject {
   }
   static get Metric (): Object {
     return Object.freeze({
+      combined_follows: 'combined_follows',
+      combined_views: 'combined_views',
       comments: 'comments',
       crossposted_views: 'crossposted_views',
       facebook_views: 'facebook_views',

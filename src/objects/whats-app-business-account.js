@@ -50,6 +50,7 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
       primary_funding_id: 'primary_funding_id',
       purchase_order_number: 'purchase_order_number',
       service_pricing_policy: 'service_pricing_policy',
+      service_pricing_policy_info: 'service_pricing_policy_info',
       status: 'status',
       template_auto_archival_enabled: 'template_auto_archival_enabled',
       timezone_id: 'timezone_id',
@@ -222,16 +223,6 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
       params,
       fetchFirstPage,
       '/call_analytics'
-    );
-  }
-
-  getConversationAnalytics (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      AbstractObject,
-      fields,
-      params,
-      fetchFirstPage,
-      '/conversation_analytics'
     );
   }
 

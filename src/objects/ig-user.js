@@ -187,12 +187,12 @@ export default class IGUser extends AbstractCrudObject {
     );
   }
 
-  createBusinessMessagingFeatureStatus (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<IGUser> {
+  createBusinessMessagingFeatureStatus (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<AbstractObject> {
     return this.createEdge(
       '/business_messaging_feature_status',
       fields,
       params,
-      IGUser,
+      null,
       pathOverride,
     );
   }

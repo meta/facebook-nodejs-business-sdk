@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 
 ## Unreleased
+
+## v27.0.1
+
 ### Changed
 - Without an `_fbp` cookie in the request, `ServerEvent.setRequestContext` no longer fills `fbp` with a generated value. An event whose only match key was that value now has no match key (a user agent alone is not one), which the Conversions API rejects. Set another match key on such events, such as email, phone, `external_id`, `fbc`, or the client IP address (with the user agent).
 
@@ -133,3 +136,4 @@ All notable changes to this project will be documented in this file.
 ## v3.3.0
 ### Changed
 - Graph API call upgrade to [v3.3](https://developers.facebook.com/docs/graph-api/changelog/version3.3)
+

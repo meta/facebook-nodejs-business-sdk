@@ -9,6 +9,7 @@
  */
 
 import {AbstractCrudObject} from './../abstract-crud-object';
+import AbstractObject from './../abstract-object';
 
 /**
  * Status
@@ -28,12 +29,12 @@ export default class Status extends AbstractCrudObject {
   }
 
 
-  createLike (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<Status> {
+  createLike (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<AbstractObject> {
     return this.createEdge(
       '/likes',
       fields,
       params,
-      Status,
+      null,
       pathOverride,
     );
   }

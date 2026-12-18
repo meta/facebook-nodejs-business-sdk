@@ -9,7 +9,8 @@
  */
 
 import {AbstractCrudObject} from './../abstract-crud-object';
-import AdCampaignDelete from './ad-campaign-delete';
+import Cursor from './../cursor';
+import AdCampaignGet from './ad-campaign-get';
 
 /**
  * AdCampaign
@@ -24,10 +25,13 @@ export default class AdCampaign extends AbstractCrudObject {
   }
 
 
-  gendelete (params: Object = {}): Promise<*> {
-    return super.deleteEdge(
-      '/',
-      params
+  genget (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
+    return this.getEdge(
+      AdCampaignGet,
+      fields,
+      params,
+      fetchFirstPage,
+      '/'
     );
   }
 }

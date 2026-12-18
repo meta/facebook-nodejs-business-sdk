@@ -11,19 +11,24 @@
 import {AbstractCrudObject} from './../abstract-crud-object';
 
 /**
- * CommercePayout
+ * ProductSetHomeListingsGet
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class CommercePayout extends AbstractCrudObject {
+export default class ProductSetHomeListingsGet extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
-      amount: 'amount',
-      payout_date: 'payout_date',
-      payout_reference_id: 'payout_reference_id',
-      status: 'status',
-      transfer_id: 'transfer_id',
+      data: 'data',
+      paging: 'paging',
+      summary: 'summary',
     });
   }
 
+  static get DisplayFormat (): Object {
+    return Object.freeze({
+      carousel_ad: 'CAROUSEL_AD',
+      shops_pdp: 'SHOPS_PDP',
+      single_ad: 'SINGLE_AD',
+    });
+  }
 }

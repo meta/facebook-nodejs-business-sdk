@@ -11,8 +11,6 @@
 import {AbstractCrudObject} from './../abstract-crud-object';
 import AbstractObject from './../abstract-object';
 import Cursor from './../cursor';
-import CommerceOrder from './commerce-order';
-import CommercePayout from './commerce-payout';
 import Application from './application';
 import ProductCatalog from './product-catalog';
 import CommerceMerchantSettingsSetupStatus from './commerce-merchant-settings-setup-status';
@@ -48,26 +46,6 @@ export default class CommerceMerchantSettings extends AbstractCrudObject {
       enabled: 'ENABLED',
       externally_disabled: 'EXTERNALLY_DISABLED',
     });
-  }
-
-  getCommerceOrders (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      CommerceOrder,
-      fields,
-      params,
-      fetchFirstPage,
-      '/commerce_orders'
-    );
-  }
-
-  getCommercePayouts (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {
-    return this.getEdge(
-      CommercePayout,
-      fields,
-      params,
-      fetchFirstPage,
-      '/commerce_payouts'
-    );
   }
 
   getOrderManagementApps (fields: Array<string>, params: Object = {}, fetchFirstPage: boolean = true): Cursor | Promise<*> {

@@ -23,6 +23,7 @@ export default class AdCreativeLinkDataCallToActionValue extends AbstractCrudObj
       app_link: 'app_link',
       application: 'application',
       event_id: 'event_id',
+      instagram_profile_cta_destination: 'instagram_profile_cta_destination',
       ios_url: 'ios_url',
       land_on_whatsapp_catalog: 'land_on_whatsapp_catalog',
       land_on_whatsapp_profile: 'land_on_whatsapp_profile',

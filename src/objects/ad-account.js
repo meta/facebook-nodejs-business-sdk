@@ -216,15 +216,6 @@ export default class AdAccount extends AbstractCrudObject {
       zar: 'ZAR',
     });
   }
-  static get PermittedTasks (): Object {
-    return Object.freeze({
-      aa_analyze: 'AA_ANALYZE',
-      advertise: 'ADVERTISE',
-      analyze: 'ANALYZE',
-      draft: 'DRAFT',
-      manage: 'MANAGE',
-    });
-  }
   static get Tasks (): Object {
     return Object.freeze({
       aa_analyze: 'AA_ANALYZE',
@@ -701,12 +692,12 @@ export default class AdAccount extends AbstractCrudObject {
     );
   }
 
-  createAgency (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<AdAccount> {
+  createAgency (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<Business> {
     return this.createEdge(
       '/agencies',
       fields,
       params,
-      AdAccount,
+      Business,
       pathOverride,
     );
   }

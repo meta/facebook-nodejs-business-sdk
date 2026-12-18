@@ -44,6 +44,11 @@ export default class AdStudy extends AbstractCrudObject {
     });
   }
 
+  static get ExecutionOptions (): Object {
+    return Object.freeze({
+      validate_only: 'validate_only',
+    });
+  }
   static get Type (): Object {
     return Object.freeze({
       backend_ab_testing: 'BACKEND_AB_TESTING',

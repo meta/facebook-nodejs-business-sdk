@@ -20,6 +20,7 @@ export default class UserPageOneTimeOptInTokenSettings extends AbstractCrudObjec
     return Object.freeze({
       creation_timestamp: 'creation_timestamp',
       custom_audience_ids: 'custom_audience_ids',
+      is_previously_messaged: 'is_previously_messaged',
       next_eligible_time: 'next_eligible_time',
       next_eligible_time_for_paid_messaging: 'next_eligible_time_for_paid_messaging',
       notification_messages_frequency: 'notification_messages_frequency',

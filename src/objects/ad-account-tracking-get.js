@@ -11,16 +11,15 @@
 import {AbstractCrudObject} from './../abstract-crud-object';
 
 /**
- * CreativeDiagnosticsPost
+ * AdAccountTrackingGet
  * @extends AbstractCrudObject
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
-export default class CreativeDiagnosticsPost extends AbstractCrudObject {
+export default class AdAccountTrackingGet extends AbstractCrudObject {
   static get Fields (): Object {
     return Object.freeze({
-      applied_config: 'applied_config',
-      creative_strategies: 'creative_strategies',
-      generation_request_id: 'generation_request_id',
+      data: 'data',
+      paging: 'paging',
     });
   }
 

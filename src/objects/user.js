@@ -133,12 +133,12 @@ export default class User extends AbstractCrudObject {
     );
   }
 
-  createAccessToken (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<User> {
+  createAccessToken (fields: Array<string>, params: Object = {}, pathOverride?: ?string = null): Promise<AbstractObject> {
     return this.createEdge(
       '/access_tokens',
       fields,
       params,
-      User,
+      null,
       pathOverride,
     );
   }
