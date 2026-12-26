@@ -16,6 +16,7 @@ export default class Cursor extends Array<Object> {
   sourceObject: Object;
   _api: FacebookAdsApi;
   _targetClass: Object;
+  _appSecretProof: ?string;
   _loadPage: (path: string) => Promise<*>;
   _buildObjectsFromResponse: (response: Object) => Array<Object>;
   paging: any;
@@ -52,6 +53,10 @@ export default class Cursor extends Array<Object> {
     }
     this._api = sourceObject.getApi();
     this._targetClass = targetClass;
+    this._appSecretProof =
+      params && typeof params.appsecret_proof === 'string' && params.appsecret_proof
+        ? params.appsecret_proof
+        : null;
     this.paging = {next: next, params: params};
 
     this.clear = () => {
@@ -86,9 +91,23 @@ export default class Cursor extends Array<Object> {
     };
 
     this._loadPage = path => {
+      let requestPath = path;
+      if (
+        this._appSecretProof &&
+        typeof requestPath === 'string' &&
+        !/[?&]appsecret_proof=/.test(requestPath)
+      ) {
+        const proof = encodeURIComponent(this._appSecretProof);
+        const hashIndex = requestPath.indexOf('#');
+        const base =
+          hashIndex === -1 ? requestPath : requestPath.slice(0, hashIndex);
+        const hash = hashIndex === -1 ? '' : requestPath.slice(hashIndex);
+        const separator = base.indexOf('?') === -1 ? '?' : '&';
+        requestPath = `${base}${separator}appsecret_proof=${proof}${hash}`;
+      }
       const promise = new Promise((resolve, reject) => {
         this._api
-          .call('GET', path, this.paging.params)
+          .call('GET', requestPath, this.paging.params)
           .then((response: Object) => {
             const objects = this._buildObjectsFromResponse(response);
             this.set(objects);
